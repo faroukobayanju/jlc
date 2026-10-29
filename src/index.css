@@ -433,7 +433,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .footer { padding: clamp(24px, 5vw, 56px) var(--gutter) 24px; }
 .footer-inner {
   max-width: var(--max); margin: 0 auto; padding: clamp(28px, 4vw, 48px);
-  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(24px, 4vw, 64px);
+  display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px);
   border-radius: var(--r-panel);
 }
 .footer-brand { display: grid; justify-items: start; align-content: start; }
@@ -727,6 +727,11 @@ tbody tr:hover td { background: rgb(255 255 255 / 0.45); }
 
 .delivery-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .panel-count { margin-left: 10px; vertical-align: middle; }
+
+.policy-body { display: grid; gap: 14px; color: var(--text-2); max-width: 70ch; }
+.policy-body h2 { font-size: 20px; font-weight: 780; letter-spacing: -0.02em; color: var(--text); margin-top: 14px; }
+.policy-body ul { display: grid; gap: 8px; padding-left: 20px; }
+.policy-body strong { color: var(--text); }
 
 /* ===== responsive ===== */
 @media (max-width: 960px) {

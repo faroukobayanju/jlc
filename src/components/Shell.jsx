@@ -33,7 +33,13 @@ export default function Shell({ children, minimal = false }) {
             <h2 className="footer-head">Help</h2>
             <Link to="/track">Track order</Link>
             <Link to="/faq">How to order</Link>
-            <Link to="/faq">Delivery fees</Link>
+          </nav>
+          <nav className="footer-col" aria-label="Policies">
+            <h2 className="footer-head">Policies</h2>
+            <Link to="/terms">Terms &amp; Conditions</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/delivery">Delivery Policy</Link>
+            <Link to="/refunds">Refund Policy</Link>
           </nav>
         </div>
       </footer>

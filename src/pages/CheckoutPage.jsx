@@ -229,6 +229,11 @@ export default function CheckoutPage() {
                 : <><WhatsappLogo size={18} aria-hidden="true" /> Send order on WhatsApp</>}
             </button>
             <p className="fine">
+              By placing this order you agree to our <Link className="text-link" to="/terms">Terms</Link>,{' '}
+              <Link className="text-link" to="/delivery">Delivery</Link> and <Link className="text-link" to="/refunds">Refund</Link> policies.
+              No refunds after an order is packed.
+            </p>
+            <p className="fine">
               {method === 'paystack'
                 ? 'Prices are checked again before payment. Your card details go to Paystack, never to this site.'
                 : 'WhatsApp opens with your order filled in. Nothing is charged here.'}
