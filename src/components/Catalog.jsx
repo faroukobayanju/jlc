@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
 import ProductGrid from './ProductGrid';
 import { CATEGORIES } from '../lib/format';
+import { useReveal } from '../lib/reveal';
 
 export default function Catalog({ filter, onFilter, limit, title, titleAs: Title = 'h2' }) {
   const [search, setSearch] = useState('');
+  const ref = useReveal();
 
   return (
-    <section className="catalog" id="catalog" aria-labelledby="catalog-title">
+    <section className="catalog reveal" ref={ref} id="catalog" aria-labelledby="catalog-title">
       <div className="catalog-head">
         <Title id="catalog-title" className="display catalog-title">{title}</Title>
         <div className="catalog-tools">

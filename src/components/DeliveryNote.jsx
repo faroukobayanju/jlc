@@ -6,8 +6,8 @@ export default function DeliveryNote({ compact = false }) {
     <div className={`delivery-note${compact ? ' is-compact' : ''}`} role="note">
       <Moped size={compact ? 18 : 22} weight="duotone" aria-hidden="true" />
       <p>
-        <strong>Delivery fee is not included.</strong>{' '}
-        The rider will call the phone number you give and tell you the delivery fee before they bring your order.
+        <strong>Delivery within 5 days of payment.</strong>{' '}
+        The delivery fee is not included: the rider will call the phone number you give and tell you the fee before they bring your order.
       </p>
     </div>
   );

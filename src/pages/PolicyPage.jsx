@@ -28,7 +28,7 @@ export const POLICIES = {
         <ul>
           <li>Online payments are processed by Paystack. Your card or bank details are entered on Paystack's page and are never seen or stored by this website.</li>
           <li>For WhatsApp orders, you pay by bank transfer after your order is confirmed.</li>
-          <li>The price you pay on the site covers the products only. The delivery fee is separate. See the <Link className="text-link" to="/delivery">Delivery Policy</Link>.</li>
+          <li>The price you pay on the site covers the products only. The delivery fee is separate, and orders are delivered within 5 days of payment. See the <Link className="text-link" to="/delivery">Delivery Policy</Link>.</li>
         </ul>
         <h2>Refunds</h2>
         <p>Refunds follow our <Link className="text-link" to="/refunds">Refund Policy</Link>.</p>
@@ -43,10 +43,11 @@ export const POLICIES = {
     title: 'Delivery Policy',
     body: (
       <>
-        <h2>When orders are sent</h2>
+        <h2>Delivery timeframe</h2>
         <ul>
+          <li><strong>Estimated delivery time: within 5 days</strong> of your payment being confirmed.</li>
           <li>If you need your order by a specific date, tell us at the time of ordering (use the Notes box at checkout or mention it on WhatsApp).</li>
-          <li>Otherwise, orders are sent out as fast as possible once payment is confirmed.</li>
+          <li>Otherwise, orders are sent out as fast as possible once payment is confirmed, and arrive within the 5-day timeframe.</li>
         </ul>
         <h2>Delivery fee</h2>
         <ul>

@@ -13,6 +13,10 @@ const FAQS = [
     a: <>Choose <strong>Pay now with Paystack</strong> to pay by card, bank transfer or USSD on Paystack's secure page. Your card details go to Paystack, never to this site. Or choose <strong>Order on WhatsApp</strong> to send your order to Jay and pay by bank transfer after she confirms it.</>,
   },
   {
+    q: 'How long does delivery take?',
+    a: <>Orders are delivered <strong>within 5 days</strong> of your payment being confirmed. If you need it by a specific date, say so in the Notes box at checkout or on WhatsApp when you order. See the <Link className="text-link" to="/delivery">Delivery Policy</Link>.</>,
+  },
+  {
     q: 'How much is delivery?',
     a: <>Delivery is not included in the price you pay on the site. The rider calls the phone number you gave at checkout and tells you the delivery fee before bringing your order, so make sure that number can be reached.</>,
   },

@@ -35,6 +35,7 @@ export default function ProductCard({ product: p, onAddToCart, flashed }) {
 
   return (
     <article className={`pcard${outOfStock ? ' is-out' : ''}`} style={swatch ? { '--swatch': swatch } : undefined}>
+      <div className="pcard-core">
       <div className="pcard-case">
         <img src={p.image} alt={p.name} loading="lazy" decoding="async" onLoad={onLoad} onError={hideBroken} />
       </div>
@@ -53,6 +54,7 @@ export default function ProductCard({ product: p, onAddToCart, flashed }) {
           )}
         </div>
         {lowStock && <p className="pcard-stock">Only {p.stock} left</p>}
+      </div>
       </div>
     </article>
   );

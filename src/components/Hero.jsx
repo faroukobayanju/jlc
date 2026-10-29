@@ -11,7 +11,8 @@ const ON_COUNTER = 6;
 function CounterItem({ product: p, onAdd, added }) {
   const [swatch, onLoad] = useSwatch(p.id);
   return (
-    <li className="ctr-item glass" style={swatch ? { '--swatch': swatch } : undefined}>
+    <li className="ctr-item" style={swatch ? { '--swatch': swatch } : undefined}>
+      <div className="ctr-core">
       <div className="ctr-stand">
         <img className="ctr-img" src={p.image} alt={p.name} onLoad={onLoad} onError={hideBroken} decoding="async" />
       </div>
@@ -22,6 +23,7 @@ function CounterItem({ product: p, onAdd, added }) {
       <button className={`add-btn add-btn-block${added ? ' is-added' : ''}`} onClick={onAdd} aria-label={`Add ${p.name} to bag`}>
         {added ? 'Added' : 'Add to bag'}
       </button>
+      </div>
     </li>
   );
 }
@@ -65,7 +67,7 @@ export default function Hero() {
       <div className="counter">
         {loading ? (
           <ul className="ctr-row" aria-busy="true" aria-label="Loading products">
-            {Array.from({ length: 4 }, (_, i) => <li key={i} className="ctr-item glass ctr-skeleton" />)}
+            {Array.from({ length: 4 }, (_, i) => <li key={i} className="ctr-item ctr-skeleton" />)}
           </ul>
         ) : onCounter.length === 0 ? (
           <p className="ctr-empty glass">New stock is on the way. Message Jay on WhatsApp to ask what is coming.</p>
