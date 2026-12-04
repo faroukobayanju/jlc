@@ -1,6 +1,7 @@
 // Shared server plumbing: Firebase Admin, Paystack client, HTTP helpers, fulfilment.
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { paymentMatchesOrder } from './order.js';
 
 let db;
 export function getDb() {
@@ -55,9 +56,9 @@ export async function fulfill(tx) {
     const snap = await t.get(orderRef);
     if (!snap.exists) return null;
     const order = snap.data();
-    if (order.status !== 'pending') return order.status;
+    if (order.status !== 'pending' && order.status !== 'amount_mismatch') return order.status;
 
-    if (tx.amount !== order.totalKobo || tx.currency !== order.currency) {
+    if (!paymentMatchesOrder(tx, order)) {
       t.update(orderRef, { status: 'amount_mismatch', paystackAmount: tx.amount, updatedAt: FieldValue.serverTimestamp() });
       return 'amount_mismatch';
     }
@@ -76,7 +77,13 @@ export async function fulfill(tx) {
       status,
       paidAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),
-      paystack: { id: tx.id ?? null, channel: tx.channel ?? null, paidAt: tx.paid_at ?? null },
+      paystack: {
+        id: tx.id ?? null,
+        channel: tx.channel ?? null,
+        paidAt: tx.paid_at ?? null,
+        amount: tx.amount ?? null,
+        fees: tx.fees ?? null,
+      },
     });
     return status;
   });

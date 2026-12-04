@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
-import { parseCheckout, priceOrder, toKobo, verifySignature, isReference, parseTrack, phoneMatches, shortCode } from './order.js';
+import { parseCheckout, priceOrder, toKobo, verifySignature, isReference, parseTrack, phoneMatches, shortCode, paymentMatchesOrder } from './order.js';
 
 test('tracking lookup validates code and matches phone formats', () => {
   assert.deepEqual(parseTrack({ code: 'jlc-3f2b8c1e', phone: '+234 803 123 4567' }), { code: '3F2B8C1E', phone: '2348031234567' });
@@ -72,4 +72,20 @@ test('isReference only accepts v4 UUIDs', () => {
   assert.equal(isReference('3f2b8c1e-9a4d-4c2b-8e1f-0a1b2c3d4e5f'), true);
   assert.equal(isReference('../../etc/passwd'), false);
   assert.equal(isReference('ORD-123456'), false);
+});
+
+test('paymentMatchesOrder accepts exact totals and Paystack customer-borne fees, rejects underpayment', () => {
+  const order = { totalKobo: 50000, currency: 'NGN' };
+  // Exact match (merchant absorbs fees)
+  assert.equal(paymentMatchesOrder({ amount: 50000, currency: 'NGN', fees: 750, requested_amount: 50000 }, order), true);
+  // Customer pays Paystack fee (requested_amount matches order total)
+  assert.equal(paymentMatchesOrder({ amount: 50762, currency: 'NGN', fees: 762, requested_amount: 50000 }, order), true);
+  // Customer pays Paystack fee without requested_amount field
+  assert.equal(paymentMatchesOrder({ amount: 50762, currency: 'NGN', fees: 762 }, order), true);
+  // Underpayment must fail
+  assert.equal(paymentMatchesOrder({ amount: 49900, currency: 'NGN', fees: 750, requested_amount: 50000 }, order), false);
+  // Wrong currency must fail
+  assert.equal(paymentMatchesOrder({ amount: 50000, currency: 'USD', fees: 0, requested_amount: 50000 }, order), false);
+  // Unexplained overpayment without requested_amount or matching fees must fail
+  assert.equal(paymentMatchesOrder({ amount: 60000, currency: 'NGN', fees: 0 }, order), false);
 });

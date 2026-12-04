@@ -111,3 +111,16 @@ export function verifySignature(rawBody, signature, secret) {
   try { given = Buffer.from(signature, 'hex'); } catch { return false; }
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
+
+// Checks whether a verified Paystack transaction covers the order total.
+// Allows exact match (merchant absorbs fees) and Paystack customer-borne fees
+// (tx.amount > order.totalKobo while requested_amount or net amount covers totalKobo).
+export function paymentMatchesOrder(tx, order) {
+  if (!tx || !order) return false;
+  if (tx.currency !== order.currency) return false;
+  if (!Number.isInteger(tx.amount) || tx.amount < order.totalKobo) return false;
+  if (tx.amount === order.totalKobo) return true;
+  if (tx.requested_amount === order.totalKobo) return true;
+  if (Number.isInteger(tx.fees) && tx.fees > 0 && tx.amount - tx.fees >= order.totalKobo) return true;
+  return false;
+}

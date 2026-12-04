@@ -19,7 +19,7 @@ const fmtWhen = ts => ts.toDate().toLocaleString('en-NG', { dateStyle: 'medium',
 
 // Auth lives only in the admin chunk; shoppers never download it.
 const auth = getAuth(app);
-const ORDER_PAGE = 50;
+const ORDER_PAGE = 200;
 const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -338,10 +338,33 @@ function OrdersPanel({ showToast }) {
     }
   }
 
+  async function reverifyOrder(order) {
+    setBusyId(order.id);
+    try {
+      const r = await fetch(`/api/order?reference=${encodeURIComponent(order.id)}`);
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Could not verify order.');
+      setOrders(list => list.map(o => (o.id === order.id ? {
+        ...o,
+        status: data.status,
+        ...(data.paidAt ? { paidAt: Timestamp.fromDate(new Date(data.paidAt)) } : {}),
+      } : o)));
+      if (data.status === 'paid' || data.status === 'paid_stock_issue') {
+        showToast('Payment confirmed and marked as paid.', 'success');
+      } else {
+        showToast(`Order status is still: ${ORDER_STATUS[data.status]?.[0] || data.status}.`, 'error');
+      }
+    } catch {
+      showToast('Could not verify with Paystack. Try again.', 'error');
+    } finally {
+      setBusyId(null);
+    }
+  }
+
   if (error) return <p className="form-err">{error}</p>;
   if (!orders) return <p className="muted pad">Loading orders…</p>;
 
-  const shown = showAll ? orders : orders.filter(o => o.status === 'paid' || o.status === 'paid_stock_issue');
+  const shown = showAll ? orders : orders.filter(o => o.status === 'paid' || o.status === 'paid_stock_issue' || o.status === 'amount_mismatch');
   const toSend = shown.filter(o => !o.deliveryStatus && (o.status === 'paid' || o.status === 'paid_stock_issue')).length;
 
   return (
@@ -389,6 +412,10 @@ function OrdersPanel({ showToast }) {
                             <button className="btn btn-solid btn-sm" disabled={busyId === o.id} onClick={() => setDelivery(o, 'received')}>Mark received</button>
                           )}
                         </div>
+                      ) : (o.status === 'amount_mismatch' || o.status === 'pending') ? (
+                        <button className="btn btn-ghost btn-sm" disabled={busyId === o.id} onClick={() => reverifyOrder(o)}>
+                          {busyId === o.id ? 'Checking…' : 'Re-verify'}
+                        </button>
                       ) : <span className="muted small">n/a</span>}
                     </td>
                   </tr>

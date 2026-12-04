@@ -15,7 +15,8 @@ export async function GET(request) {
   if (!snap.exists) return json(404, { error: 'Order not found.' });
 
   let paystackStatus = null;
-  if (snap.get('status') === 'pending') {
+  const currentStatus = snap.get('status');
+  if (currentStatus === 'pending' || currentStatus === 'amount_mismatch') {
     try {
       const tx = await paystack(`/transaction/verify/${encodeURIComponent(reference)}`);
       paystackStatus = tx.status;
